@@ -1,14 +1,10 @@
 # pi-agents-md
 
-My global `AGENTS.md` for the [Pi coding agent](https://github.com/badlogic/pi-mono) — the rules every session starts with.
-
-## What it does
-
-It tells the agent how to work, not what to build: which tool to reach for, how to prove a claim, how far a change may go, and how to report back.
+My global `AGENTS.md` for the [Pi coding agent](https://github.com/badlogic/pi-mono) — the rules every session starts with. It tells the agent how to work, not what to build: which tool to reach for, how to prove a claim, how far a change may go, and how to report back.
 
 ## Before / after
 
-**Exploring a bug** — four direct calls, raw output in context, versus one script that returns only the answer:
+**Exploring a bug** — four direct calls with raw output, versus one script that returns the answer:
 
 ```text
 # before — each call dumps its raw output into the context
@@ -33,7 +29,7 @@ text(hits.slice(0, 5).map(([, p, l], i) => `## ${p}:${l}\n${rs[i].value}`).join(
 
 ```text
 before: "There is no NOT_READY handling in src/."     # came from head -5 of a long list
-after:  "rg -c NOT_READY src/ -> 0 hits across 42 files (src/, tests/ excluded nothing)"
+after:  "rg -c NOT_READY src/ -> 0 hits across 42 files"
 ```
 
 **"Done"** — an opinion, versus a verified statement:
@@ -44,28 +40,21 @@ after:  "Done. python3 -m pytest tests/test_parser.py -> 18 passed.
          Not run: the GUI smoke test (no display in this environment)."
 ```
 
-**Scope** — the request touches one function, versus the whole diff:
+**Scope** — the request touches one function:
 
 ```text
 before: adds a helper, reformats the file, deletes two dead functions, renames a parameter
 after:  changes only the requested function; the dead functions are reported, not deleted
 ```
 
-**Long commands** — foreground and polling, versus background and waiting:
+## Contents
 
-```text
-before: runs the full build with a timeout, retries, asks "is it done yet?"
-after:  bg_run "full build" + waits for the completion notification
-```
-
-## What is inside
-
-- **Tool routing** — default to `codemode` for exploration and batched edits, with a table for when a single direct call is enough, plus two copyable script patterns.
-- **Investigation & debugging** — read selectively; a negative claim needs a pattern, searched paths, and a hit count; fix causes, not symptoms.
-- **Implementation & scope** — define done first, surgical changes, stay in scope, verify before claiming done.
+- **Tool routing** — default to `codemode`; a table for when one direct call is enough; two copyable script patterns.
+- **Investigation & debugging** — read selectively, receipts for negatives, fix causes not symptoms.
+- **Implementation & scope** — define done first, surgical diff, verify before claiming done.
 - **Reply style** — conclusion first, ASCII call chains, concise docs.
-- **Comments & markers** — short "why" comments only; never delete existing factual comments.
-- **Precedence, docs & Gerrit** — project rules override this file; code wins over docs; Gerrit push via `refs/for/*`.
+- **Comments & markers** — short "why" comments only.
+- **Precedence, docs & Gerrit** — project rules override this file, code wins over docs, push via `refs/for/*`.
 - **Background tasks, goals & subagents** — long commands in the background, never poll, one writer per tree.
 
 ## Use
