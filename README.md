@@ -12,12 +12,16 @@ It tells the agent how to work, not what to build:
 - **How to report** — conclusion first, no step-by-step narration, ASCII call chains, state what was verified and what was not.
 - **Background work** — long commands go to `bg_run`, never poll, one writer per tree.
 
-## What it improves
+## Before / after
 
-- **Less context burned** — exploration and multi-file edits stay in one script; the agent keeps the answer, not the raw output.
-- **Fewer wrong claims** — "done" requires a build and a test run; a negative claim requires a receipt; APIs are confirmed in the code instead of guessed.
-- **Smaller, safer diffs** — scope stays on the request, unrelated code is left alone.
-- **Answers you can act on** — conclusion first, what was verified is named, blockers are stated.
+| Before this file | After |
+|---|---|
+| The agent reads files one `cat`/`grep` at a time and the raw output floods the context | Exploration and multi-file edits go through one `codemode` script; only the filtered result reaches the context |
+| "No matches" from a `head -5` list that was cut off | A negative claim carries the pattern, the searched paths, and the hit count |
+| "Done" without building or testing | Done is defined first, the build and tests are run, and what was verified is stated — and what was not |
+| The diff also refactors unrelated code and deletes dead code it noticed | The diff stays on the request; unrelated findings are reported instead |
+| Long step-by-step narration, answer buried at the end | Conclusion first, short bullets, ASCII call chains |
+| Long builds run in the foreground; the agent polls while waiting | Long commands go to `bg_run`; the agent waits for the notification instead of polling |
 
 ## Use
 
