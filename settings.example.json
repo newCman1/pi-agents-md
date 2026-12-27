@@ -1,0 +1,69 @@
+{
+  "packages": [
+    "npm:pi-web-access",
+    "npm:pi-background-tasks@latest",
+    "npm:pi-cc-extensions",
+    "npm:@mammothb/pi-tokyonight-storm",
+    "npm:pi-subagents"
+  ],
+  "theme": "vscode-light",
+  "defaultProvider": "<your-provider>",
+  "defaultModel": "<your-model>",
+  "defaultThinkingLevel": "high",
+  "hideThinkingBlock": true,
+  "subagents": {
+    "defaultProvider": "<your-provider>",
+    "defaultModel": "<your-model>",
+    "defaultThinking": "high",
+    "agentOverrides": {
+      "worker": {
+        "defaultContext": "fresh",
+        "thinking": "high",
+        "inheritProjectContext": true,
+        "inheritGlobalContext": true
+      },
+      "reviewer": {
+        "defaultContext": "fresh",
+        "thinking": "high",
+        "inheritProjectContext": true,
+        "inheritGlobalContext": true
+      },
+      "oracle": { "disabled": true },
+      "delegate": { "disabled": true },
+      "researcher": { "disabled": true },
+      "scout": { "disabled": true },
+      "evidence-auditor": { "disabled": true },
+      "claude-code": { "disabled": true },
+      "claude-code-writer": { "disabled": true },
+      "codex-exec": { "disabled": true },
+      "codex-exec-writer": { "disabled": true },
+      "cursor-agent": { "disabled": true },
+      "cursor-agent-writer": { "disabled": true }
+    }
+  },
+  "defaultTools": [
+    "read",
+    "bash",
+    "edit",
+    "write",
+    "grep",
+    "find",
+    "ls",
+    "codemode"
+  ],
+  "codemode": {
+    "mode": "on"
+  },
+  "terminal": {
+    "showTerminalProgress": true
+  },
+  "tuiMode": "regular",
+  "showHardwareCursor": false,
+  "enableSkillCommands": true,
+  "compaction": {
+    "enabled": true
+  },
+  "skills": [
+    "!~/.agents/skills/<unused-skill-pattern>"
+  ]
+}
